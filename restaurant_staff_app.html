@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Restaurant Staff Management</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6eedf;--card:#fffdf8;--fg:#2b1d14;--mut:#7a6a5c;--bd:#e3d3ba;--pri:#b4441c;--pri2:#fff8ee;--gold:#c9962b;--board:#2b1d14;--ok:#3f6b3a;--bad:#b32a1f;--warn:#9a6a05;--tip:#fff3d6;--tipb:#e6bf68;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1411;--card:#261d18;--fg:#f4e9d8;--mut:#b5a28c;--bd:#4a3a2e;--pri:#e2642f;--pri2:#1c0f08;--gold:#e0b24a;--board:#120d0a;--ok:#86c77c;--bad:#f1827a;--warn:#f0c04a;--tip:#33271b;--tipb:#7d5f26}}
+:root[data-theme="dark"]{--bg:#1a1411;--card:#261d18;--fg:#f4e9d8;--mut:#b5a28c;--bd:#4a3a2e;--pri:#e2642f;--pri2:#1c0f08;--gold:#e0b24a;--board:#120d0a;--ok:#86c77c;--bad:#f1827a;--warn:#f0c04a;--tip:#33271b;--tipb:#7d5f26}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",Verdana,sans-serif;background:var(--bg);color:var(--fg);font-size:15px;
+background-image:radial-gradient(var(--bd) 1px,transparent 1px);background-size:22px 22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--board);color:#f6e7c8;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;border-bottom:3px solid var(--gold)}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:19px;letter-spacing:.5px;color:#f3d58a}
+.brand small{display:block;font-family:"Trebuchet MS",sans-serif;font-size:11px;letter-spacing:2px;color:#cdb68a;text-transform:uppercase}
+#clk{font-variant-numeric:tabular-nums;text-align:right;font-size:12px;line-height:1.35}
+.open{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:bold;margin-left:6px;vertical-align:middle}
+.open.y{background:#3f6b3a;color:#fff}.open.n{background:#8a3a2a;color:#fff}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:5px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}100%{box-shadow:0 0 0 9px rgba(74,222,128,0)}}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 4px}
+nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:8px 13px;border-radius:18px;font-size:13px;cursor:pointer}
+nav button.on{background:var(--pri);color:var(--pri2);border-color:var(--pri);font-weight:bold}
+main{padding:10px 12px 60px;max-width:960px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 0 var(--bd)}
+h2{font-family:Georgia,serif;font-size:21px;margin:4px 0 10px;color:var(--pri)}
+h2::after{content:"";display:block;width:46px;height:3px;background:var(--gold);margin-top:5px;border-radius:2px}
+h3{font-family:Georgia,serif;font-size:16px;margin:0 0 8px}
+.tip{background:var(--tip);border:1px dashed var(--tipb);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;border-top:4px solid var(--gold)}.stat b{font-family:Georgia,serif;font-size:28px;display:block;color:var(--pri)}.stat span{color:var(--mut);font-size:12px}
+input,select,button.b{font-size:15px;padding:9px;border-radius:9px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);margin:3px 4px 3px 0;max-width:100%}
+button.b{background:var(--pri);color:var(--pri2);border-color:var(--pri);cursor:pointer;font-weight:bold}
+button.g{background:var(--card);color:var(--fg);border-color:var(--bd)}button.r{background:var(--bad);border-color:var(--bad);color:#fff}button.k{background:var(--ok);border-color:var(--ok);color:#fff}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px dashed var(--bd);padding:8px;text-align:left;white-space:nowrap}th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;border:1px solid var(--bd)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.mut{color:var(--mut);font-size:13px}
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.tk{background:var(--card);border:1px solid var(--bd);border-top:6px double var(--gold);border-radius:6px 6px 12px 12px;padding:10px 12px;position:relative}
+.tk.on{border-left:5px solid var(--ok)}.tk.late{border-left:5px solid var(--bad)}.tk.exp{border-left:5px solid var(--warn)}
+.tk .ic{font-size:26px}.tk b{font-family:Georgia,serif;font-size:16px}.tk .s{font-size:13px;margin:4px 0 8px}
+.feed{max-height:230px;overflow:auto;font-size:13px}.feed div{padding:5px 0;border-bottom:1px dashed var(--bd)}.feed time{color:var(--mut);font-variant-numeric:tabular-nums;margin-right:8px}
+#flash{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9;padding:12px;border-radius:10px;color:#fff;display:none;text-align:center;max-width:520px;margin:auto}
+.hero{background:linear-gradient(160deg,#2b1d14,#5a2a14 60%,#b4441c);color:#f6e7c8;text-align:center;padding:26px 16px;border-radius:16px;margin:14px auto;max-width:440px;border:2px solid var(--gold)}
+.hero .big{font-size:46px}.hero h1{font-family:Georgia,serif;margin:6px 0 2px;font-size:26px;color:#f3d58a}.hero p{margin:0;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#e8d3a6}
+.login{max-width:440px;margin:0 auto}.login input,.login select{width:100%;margin:5px 0}
+.tabs{display:flex;margin-bottom:10px;border-bottom:2px solid var(--bd)}.tabs button{flex:1;background:none;border:0;padding:10px;font-size:15px;color:var(--mut);cursor:pointer;font-family:Georgia,serif}
+.tabs button.on{color:var(--pri);border-bottom:3px solid var(--pri);margin-bottom:-2px;font-weight:bold}
+label{font-size:12px;color:var(--mut);display:block;margin-top:6px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+</style></head><body>
+<header><div class="brand">🍽️ Restaurant Staff Management<small>Kitchen · Floor · Counter</small></div><div id="clk"></div></header>
+<nav id="nav"></nav><main id="main"></main><div id="flash"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+const nowS=()=>{const d=new Date();return ymd(d)+'T'+hm(d)};
+const mins=t=>{const[a,b]=t.split(':');return +a*60+ +b};
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const ICON={Cashier:'💳',Waiter:'🍽️',Chef:'👨‍🍳',Housekeeping:'🧹',Delivery:'🛵'};
+const KEY='rsms3',SES='rsms3_user';
+let mem=null,me=null,page='dash',fl,rep={from:'',to:''},authTab='login',bk=0;
+let bc=null;try{bc=new BroadcastChannel('rsms3')}catch(e){}
+function seed(){const d=new Date(),t=ymd(d),n=new Date(d.getTime()+864e5),tm=ymd(n);
+return{users:[{u:'admin',p:'admin123',role:'admin'},{u:'manager',p:'manager123',role:'manager'},{u:'ananya',p:'staff123',role:'staff',staff:1}],
+roles:['Cashier','Waiter','Chef','Housekeeping','Delivery'],
+staff:[{id:1,f:'Ananya',l:'Rao',ph:'9000000001',role:'Cashier',st:'Active'},{id:2,f:'Rahul',l:'Kumar',ph:'9000000002',role:'Waiter',st:'Active'},{id:3,f:'Meera',l:'Das',ph:'9000000003',role:'Chef',st:'Active'}],
+shifts:[{id:1,name:'Morning',s:'09:00',e:'17:30'},{id:2,name:'Evening',s:'16:00',e:'22:00'}],
+roster:[{id:1,st:1,sh:1,d:t},{id:2,st:2,sh:2,d:t},{id:3,st:3,sh:1,d:t},{id:4,st:1,sh:1,d:tm},{id:5,st:2,sh:2,d:tm}],
+att:[],leave:[],log:[]}}
+let db=load();
+function load(){try{const r=localStorage.getItem(KEY);if(r){const x=JSON.parse(r);x.log=x.log||[];return x}}catch(e){}return mem||seed()}
+function save(){mem=db;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}try{bc&&bc.postMessage(db)}catch(e){}}
+function logEv(m){db.log.unshift({t:nowS(),m,by:me?me.u:''});db.log=db.log.slice(0,40)}
+// real-time sync between tabs / devices on same browser
+function remote(x,quiet){x.log=x.log||[];const old=db.log[0];db=x;mem=db;
+if(me){const u=db.users.find(a=>a.u===me.u);if(!u){me=null;return app()}me=u}
+const nw=db.log[0];const typing=document.activeElement&&document.activeElement.matches&&document.activeElement.matches('input,select');
+if(me&&!typing)view();else if(!me&&authTab==='x')app();
+if(!quiet&&nw&&(!old||nw.t!==old.t||nw.m!==old.m)&&me)msg('🔔 Live: '+nw.m)}
+if(bc)bc.onmessage=e=>remote(e.data);
+window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{remote(JSON.parse(e.newValue))}catch(x){}}});
+const nid=a=>a.reduce((m,x)=>Math.max(m,x.id),0)+1;
+const S=id=>db.staff.find(x=>x.id==id)||{f:'?',l:''};
+const SH=id=>db.shifts.find(x=>x.id==id)||{name:'?',s:'00:00',e:'00:00'};
+const nm=s=>s.f+' '+(s.l||'');
+function msg(t,ok=true){const f=$('#flash');f.textContent=t;f.style.background=ok?'var(--ok)':'var(--bad)';f.style.display='block';clearTimeout(fl);fl=setTimeout(()=>f.style.display='none',3500)}
+function hrs(a){if(!a.out)return null;const h=(new Date(a.out)-new Date(a.in))/36e5-(a.brk||0)/60;return Math.max(0,h)}
+function since(t){const m=Math.max(0,Math.floor((Date.now()-new Date(t))/6e4));return Math.floor(m/60)+'h '+pad(m%60)+'m'}
+function tip(){const h=new Date().getHours();
+if(h<11)return['Morning prep','Check stock and fridge temperatures, set up tables, brief the team on specials and allergens, and confirm everyone has checked in on time.'];
+if(h<15)return['Lunch rush','Keep the floor fully staffed, assign one runner per section, and avoid breaks between 12:30 and 14:00 so service stays quick.'];
+if(h<18)return['Shift handover','Evening staff arrive about 16:00. Hand over open orders, reservations and cleaning tasks. Schedule staff breaks now, before the dinner rush.'];
+if(h<22)return['Dinner rush','Peak time: stay alert to overlapping shifts and late arrivals, keep the kitchen and floor in sync, and plan closing duties for the last hour.'];
+return['Closing','Check out all staff, record overtime, clean and lock up. Review tomorrow roster and approve pending leave before you leave.']}
+function onDuty(){const t=ymd(new Date()),n=nowMin();return db.roster.filter(r=>r.d===t&&S(r.st).st==='Active').map(r=>{const sh=SH(r.sh),open=db.att.find(a=>a.st==r.st&&!a.out),inw=n>=mins(sh.s)&&n<mins(sh.e);
+return{r,sh,inw,open,s:S(r.st),late:!open&&n>mins(sh.s)+10&&n<mins(sh.e)}})}
+// ---- auth
+function setAuth(t){authTab=t;app()}
+function login(){const un=$('#u').value.trim().toLowerCase(),u=db.users.find(x=>x.u.toLowerCase()===un&&x.p===$('#p').value);if(!u)return msg('Invalid username or password.',false);
+me=u;try{sessionStorage.setItem(SES,u.u)}catch(e){}page='dash';app();msg('Welcome, '+u.u)}
+function register(){const f=$('#g1').value.trim(),l=$('#g2').value.trim(),ph=$('#g3').value.trim(),role=$('#g4').value,u=$('#g5').value.trim().toLowerCase(),p=$('#g6').value,c=$('#g7').value;
+if(!f)return msg('First name is required.',false);
+if(!/^\d{10}$/.test(ph))return msg('Enter a 10-digit phone number.',false);
+if(!/^[a-z0-9_.]{3,20}$/.test(u))return msg('Username: 3–20 letters, numbers, dot or underscore.',false);
+if(db.users.some(x=>x.u.toLowerCase()===u))return msg('That username is already taken.',false);
+if(p.length<6)return msg('Password must be at least 6 characters.',false);
+if(p!==c)return msg('Passwords do not match.',false);
+const id=nid(db.staff);db.staff.push({id,f,l,ph,role,st:'Active'});
+const user={u,p,role:'staff',staff:id};db.users.push(user);me=user;logEv(nm({f,l})+' ('+role+') joined the team');save();
+try{sessionStorage.setItem(SES,u)}catch(e){}page='dash';app();msg('🎉 Account created. Welcome aboard, '+f+'!')}
+function logout(){me=null;try{sessionStorage.removeItem(SES)}catch(e){}authTab='login';app()}
+function fill(u,p){$('#u').value=u;$('#p').value=p}
+// ---- actions
+function addStaff(){const f=$('#f1').value.trim();if(!f)return msg('First name is required.',false);
+db.staff.push({id:nid(db.staff),f,l:$('#f2').value.trim(),ph:$('#f3').value,role:$('#f4').value,st:'Active'});logEv('New staff added: '+f);save();msg('Staff member added.');view()}
+function deact(id){if(me.role!=='admin')return msg('Only an administrator can deactivate staff.',false);S(id).st='Inactive';logEv(nm(S(id))+' deactivated');save();msg('Staff deactivated.');view()}
+function addShift(){const n=$('#s1').value.trim(),s=$('#s2').value,e=$('#s3').value;if(!n||!s||!e)return msg('Fill all shift fields.',false);if(e<=s)return msg('End time must be later than start time.',false);
+db.shifts.push({id:nid(db.shifts),name:n,s,e});save();msg('Shift created.');view()}
+function assign(){const st=+$('#r1').value,sh=+$('#r2').value,d=$('#r3').value;if(!d)return msg('Choose a date.',false);
+const n=SH(sh),c=db.roster.find(r=>r.st==st&&r.d===d&&mins(SH(r.sh).s)<mins(n.e)&&mins(n.s)<mins(SH(r.sh).e));
+if(c)return msg('Shift conflict: '+nm(S(st))+' already has an overlapping shift.',false);
+db.roster.push({id:nid(db.roster),st,sh,d});logEv(nm(S(st))+' assigned '+n.name+' on '+d);save();msg('Shift assigned.');view()}
+function delR(id){db.roster=db.roster.filter(r=>r.id!=id);save();view()}
+function checkIn(id){id=+id;if(db.att.find(a=>a.st==id&&!a.out))return msg('Already checked in. Please check out first.',false);
+const t=ymd(new Date()),r=db.roster.find(r=>r.st==id&&r.d===t),late=r&&nowMin()>mins(SH(r.sh).s)+10;
+db.att.push({id:nid(db.att),st:id,in:nowS(),out:null,brk:0,status:late?'Late':'Present',roster:r?r.id:null});logEv(nm(S(id))+' checked in'+(late?' (late)':''));save();msg(nm(S(id))+' checked in'+(late?' (late)':'')+'.');view()}
+function checkOut(id){id=+id;const a=db.att.find(a=>a.st==id&&!a.out);if(!a)return msg('No open check-in found.',false);
+const o=nowS();if(o<a.in)return msg('Check-out cannot be earlier than check-in.',false);
+a.out=o;a.brk=+bk||0;bk=0;logEv(nm(S(id))+' checked out');save();msg('Checked out. Net hours: '+hrs(a).toFixed(1));view()}
+function manual(){const st=+$('#m1').value,i=$('#m2').value,o=$('#m3').value,b=+$('#m4').value||0;if(!i)return msg('Enter check-in.',false);
+if(o&&o<i)return msg('Check-out cannot be earlier than check-in.',false);
+db.att.push({id:nid(db.att),st,in:i,out:o||null,brk:b,status:'Present'});save();msg('Attendance saved.');view()}
+function applyLeave(){const a=$('#l1').value,b=$('#l2').value,r=$('#l3').value.trim();if(!a||!b||!r)return msg('Fill all fields.',false);if(b<a)return msg('End date must be on or after start date.',false);
+db.leave.push({id:nid(db.leave),st:me.staff,from:a,to:b,reason:r,status:'Pending',comment:''});logEv(nm(S(me.staff))+' requested leave');save();msg('Leave request submitted.');page='myleave';app()}
+function review(id,d){const c=$('#c'+id).value.trim();if(d==='Rejected'&&!c)return msg('Please give a reason for rejection.',false);
+const l=db.leave.find(x=>x.id==id);l.status=d;l.comment=c;l.by=me.u;logEv('Leave '+d.toLowerCase()+' for '+nm(S(l.st)));save();msg('Leave '+d.toLowerCase()+'.');view()}
+function reset(){if(!confirm('Reset all demo data? This removes registered accounts too.'))return;db=seed();save();me=null;authTab='login';app();msg('Demo data reset.')}
+function nav(p){page=p;app()}
+// ---- views
+const MENU={admin:[['dash','🏠 Dashboard'],['staff','👥 Staff'],['shifts','⏰ Shifts'],['roster','📋 Roster'],['att','🕒 Attendance'],['leave','🌴 Leave'],['report','📊 Report'],['guide','📖 Guide']],
+staff:[['dash','🏠 Home'],['myshifts','⏰ My shifts'],['myatt','🕒 My attendance'],['myleave','🌴 Leave'],['guide','📖 Guide']]};
+MENU.manager=MENU.admin;
+function app(){if(!me){$('#nav').innerHTML='';return $('#main').innerHTML=authView()}
+$('#nav').innerHTML=MENU[me.role].map(m=>`<button class="${m[0]===page?'on':''}" onclick="nav('${m[0]}')">${m[1]}</button>`).join('')+`<button onclick="logout()">🚪 Logout (${esc(me.u)})</button>`;view()}
+function authView(){const hero=`<div class="hero"><div class="big">🍴</div><h1>Restaurant Staff Management</h1><p>Welcome to the team</p></div>`;
+const tabs=`<div class="tabs"><button class="${authTab==='login'?'on':''}" onclick="setAuth('login')">Login</button><button class="${authTab==='reg'?'on':''}" onclick="setAuth('reg')">First time? Register</button></div>`;
+if(authTab==='reg')return hero+`<div class="card login">${tabs}<h2>Create your account</h2>
+<div class="row2"><input id="g1" placeholder="First name"><input id="g2" placeholder="Last name"></div>
+<input id="g3" placeholder="Phone (10 digits)" inputmode="numeric" maxlength="10">
+<label>Your job role</label><select id="g4">${opts(db.roles,r=>`<option value="${esc(r)}">${ICON[r]||'👤'} ${esc(r)}</option>`)}</select>
+<input id="g5" placeholder="Choose a username" autocapitalize="off" autocomplete="username">
+<input id="g6" type="password" placeholder="Password (min 6 characters)" autocomplete="new-password">
+<input id="g7" type="password" placeholder="Confirm password" autocomplete="new-password">
+<button class="b" onclick="register()">Create account</button>
+<p class="mut">New accounts get Staff access: your own shifts, attendance and leave. Managers can assign you to the roster.</p></div>`;
+return hero+`<div class="card login">${tabs}<h2>Login</h2>
+<input id="u" placeholder="Username" autocapitalize="off" autocomplete="username"><input id="p" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+<button class="b" onclick="login()">Login</button>
+<p class="mut">Demo accounts (tap to fill):</p>
+<button class="b g" onclick="fill('admin','admin123')">Admin</button><button class="b g" onclick="fill('manager','manager123')">Manager</button><button class="b g" onclick="fill('ananya','staff123')">Staff</button></div>`}
+function opts(a,f){return a.map(f).join('')}
+function view(){if(!me)return;const V={dash,staff,shifts,roster,att,leave,report,guide,myshifts,myatt,myleave};$('#main').innerHTML=V[page]();clock()}
+function tipBox(){const t=tip();return`<div class="tip"><b>💡 ${t[0]} (${hm(new Date())})</b><br>${t[1]}</div>`}
+function feed(){return`<div class="card"><h3><span class="live"></span>Live activity</h3><div class="feed">${db.log.length?opts(db.log.slice(0,12),e=>`<div><time>${e.t.slice(5,10)} ${e.t.slice(11)}</time>${esc(e.m)}</div>`):'<span class="mut">Nothing yet. Check-ins, leave and roster changes appear here instantly on every open screen.</span>'}</div></div>`}
+function dash(){const d=onDuty(),act=db.staff.filter(s=>s.st==='Active').length,pend=db.leave.filter(l=>l.status==='Pending').length;
+if(me.role==='staff'){const mine=d.find(x=>x.r.st==me.staff),next=db.roster.filter(r=>r.st==me.staff&&r.d>=ymd(new Date())).sort((a,b)=>a.d.localeCompare(b.d))[0],open=db.att.find(a=>a.st==me.staff&&!a.out);
+return tipBox()+`<div class="card"><h2>Hello, ${esc(S(me.staff).f)} ${ICON[S(me.staff).role]||''}</h2>
+<p>${next?`Next shift: <b>${next.d}</b> ${esc(SH(next.sh).name)} (${SH(next.sh).s}–${SH(next.sh).e})`:'No upcoming shift assigned yet. Your manager will add you to the roster.'}</p>
+<p>Status: ${open?'<span class="ok">Checked in since '+open.in.slice(11)+' · on duty '+since(open.in)+'</span>':'<span class="mut">Not checked in</span>'}</p>
+${open?`<label>Break taken (minutes, unpaid)</label><input id="brk" type="number" value="${bk}" min="0" oninput="bk=this.value"><br><button class="b r" onclick="checkOut(${me.staff})">Check out now</button>`:`<button class="b k" onclick="checkIn(${me.staff})">Check in now</button>`}</div>`+feed()}
+return tipBox()+`<div class="grid"><div class="stat"><b>${db.staff.length}</b><span>Total staff</span></div><div class="stat"><b>${act}</b><span>Active staff</span></div>
+<div class="stat"><b>${d.filter(x=>x.open).length}</b><span>On duty now</span></div><div class="stat"><b>${pend}</b><span>Pending leave</span></div></div>
+<div class="card"><h2><span class="live"></span>Today live floor</h2><div class="tickets">
+${d.length?opts(d,x=>`<div class="tk ${x.open?'on':x.late?'late':x.inw?'exp':''}"><span class="ic">${ICON[x.s.role]||'👤'}</span> <b>${esc(nm(x.s))}</b>
+<div class="s">${esc(x.s.role)} · ${esc(x.sh.name)} ${x.sh.s}–${x.sh.e}<br>${x.open?'<span class="ok">✔ On duty · '+since(x.open.in)+'</span>':x.late?'<span class="bad">⚠ Late, not checked in</span>':x.inw?'<span class="warn">Expected now</span>':'<span class="mut">'+(nowMin()<mins(x.sh.s)?'Upcoming':'Finished')+'</span>'}</div>
+${x.open?`<button class="b r" onclick="checkOut(${x.r.st})">Check out</button>`:`<button class="b k" onclick="checkIn(${x.r.st})">Check in</button>`}</div>`):'<p class="mut">No shifts assigned for today.</p>'}</div>
+<p class="mut">Updates live every few seconds and instantly across open screens. Cards turn red when staff are over 10 minutes late.</p></div>`+feed()}
+function staff(){const q=(window.sq||'').toLowerCase();const L=db.staff.filter(s=>(nm(s)+s.id+s.role).toLowerCase().includes(q));
+return`<div class="tip">Tip: New employees can register themselves from the login page. You can also add them here. Deactivate (admin only) instead of deleting when someone leaves.</div>
+<div class="card"><h2>Add staff</h2><input id="f1" placeholder="First name"><input id="f2" placeholder="Last name"><input id="f3" placeholder="Phone"><select id="f4">${opts(db.roles,r=>`<option>${r}</option>`)}</select><button class="b" onclick="addStaff()">Add</button></div>
+<div class="card"><input placeholder="Search name, ID or role" value="${esc(window.sq||'')}" onchange="sq=this.value;view()"><div class="tw"><table><tr><th>ID</th><th>Name</th><th>Phone</th><th>Role</th><th>Login</th><th>Status</th><th></th></tr>
+${opts(L,s=>{const u=db.users.find(x=>x.staff==s.id);return`<tr><td>S${pad(s.id)}</td><td>${esc(nm(s))}</td><td>${esc(s.ph)}</td><td>${ICON[s.role]||''} ${esc(s.role)}</td><td>${u?esc(u.u):'<span class="mut">none</span>'}</td><td><span class="pill ${s.st==='Active'?'ok':'bad'}">${s.st}</span></td><td>${s.st==='Active'?`<button class="b g" onclick="deact(${s.id})">Deactivate</button>`:''}</td></tr>`})}</table></div></div>`}
+function shifts(){return`<div class="tip">Tip: Typical restaurant shifts are Morning (prep and lunch), Evening (dinner) and Closing. Overlap shifts slightly at 16:00 for a smooth handover.</div>
+<div class="card"><h2>Create shift</h2><input id="s1" placeholder="Shift name"><input id="s2" type="time"><input id="s3" type="time"><button class="b" onclick="addShift()">Create</button></div>
+<div class="card"><div class="tw"><table><tr><th>Name</th><th>Start</th><th>End</th></tr>${opts(db.shifts,s=>`<tr><td>${esc(s.name)}</td><td>${s.s}</td><td>${s.e}</td></tr>`)}</table></div></div>`}
+function roster(){return`<div class="tip">Tip: Assign by date. The system blocks overlapping shifts for the same person and only lists active staff. Plan more staff for weekends and evenings.</div>
+<div class="card"><h2>Assign shift</h2><select id="r1">${opts(db.staff.filter(s=>s.st==='Active'),s=>`<option value="${s.id}">${esc(nm(s))} (${esc(s.role)})</option>`)}</select>
+<select id="r2">${opts(db.shifts,s=>`<option value="${s.id}">${esc(s.name)} ${s.s}–${s.e}</option>`)}</select><input id="r3" type="date" value="${ymd(new Date())}"><button class="b" onclick="assign()">Assign</button></div>
+<div class="card"><div class="tw"><table><tr><th>Date</th><th>Staff</th><th>Shift</th><th></th></tr>${opts([...db.roster].sort((a,b)=>b.d.localeCompare(a.d)),r=>`<tr><td>${r.d}</td><td>${esc(nm(S(r.st)))}</td><td>${esc(SH(r.sh).name)} ${SH(r.sh).s}–${SH(r.sh).e}</td><td><button class="b g" onclick="delR(${r.id})">Remove</button></td></tr>`)}</table></div></div>`}
+function attTable(L){return`<div class="tw"><table><tr><th>Staff</th><th>Check-in</th><th>Check-out</th><th>Net hrs</th><th>Status</th></tr>${L.length?opts(L,a=>`<tr><td>${esc(nm(S(a.st)))}</td><td>${a.in.replace('T',' ')}</td><td>${a.out?a.out.replace('T',' '):'<span class="warn">On duty</span>'}</td><td>${a.out?hrs(a).toFixed(1):'–'}</td><td>${a.status}</td></tr>`):'<tr><td colspan="5" class="mut">No records yet.</td></tr>'}</table></div>`}
+function att(){const sel=window.as||(db.staff[0]||{}).id;return`<div class="tip">Tip: Use Check in / Check out so the exact real time is recorded. Arrivals more than 10 minutes after shift start are marked Late. Use manual entry only for corrections.</div>
+<div class="card"><h2>Record attendance</h2><select id="m1" onchange="as=this.value">${opts(db.staff.filter(s=>s.st==='Active'),s=>`<option value="${s.id}" ${s.id==sel?'selected':''}>${esc(nm(s))}</option>`)}</select>
+<button class="b k" onclick="checkIn($('#m1').value)">Check in now</button><label>Break (minutes, unpaid) for check-out</label><input id="brk" type="number" value="${bk}" min="0" oninput="bk=this.value"><button class="b r" onclick="checkOut($('#m1').value)">Check out now</button>
+<h3 style="margin-top:14px">Manual entry</h3><input id="m2" type="datetime-local"><input id="m3" type="datetime-local"><input id="m4" type="number" placeholder="Break min"><button class="b g" onclick="manual()">Save</button></div>
+<div class="card">${attTable([...db.att].reverse())}</div>`}
+function leave(){const L=[...db.leave].reverse();return`<div class="tip">Tip: Review leave against the roster before approving, especially for weekends and festival days. Always give a reason when rejecting.</div>
+<div class="card"><h2>Leave requests</h2>${L.length?opts(L,l=>`<div class="card"><b>${esc(nm(S(l.st)))}</b> · ${l.from} to ${l.to} · <span class="pill">${l.status}</span><p>${esc(l.reason)}</p>
+${l.status==='Pending'?`<input id="c${l.id}" placeholder="Comment"><button class="b k" onclick="review(${l.id},'Approved')">Approve</button><button class="b r" onclick="review(${l.id},'Rejected')">Reject</button>`:`<p class="mut">${esc(l.comment||'')} ${l.by?'(by '+esc(l.by)+')':''}</p>`}</div>`):'<p class="mut">No leave requests yet.</p>'}</div>`}
+function report(){const L=db.att.filter(a=>(!rep.from||a.in.slice(0,10)>=rep.from)&&(!rep.to||a.in.slice(0,10)<=rep.to));const tot=L.reduce((s,a)=>s+(hrs(a)||0),0);
+return`<div class="card"><h2>Attendance report</h2><label>From</label><input type="date" value="${rep.from}" onchange="rep.from=this.value;view()"><label>To</label><input type="date" value="${rep.to}" onchange="rep.to=this.value;view()">
+<div class="tw"><table><tr><th>ID</th><th>Staff</th><th>Role</th><th>Date</th><th>In</th><th>Out</th><th>Net hrs</th><th>Status</th></tr>
+${L.length?opts([...L].reverse(),a=>`<tr><td>S${pad(a.st)}</td><td>${esc(nm(S(a.st)))}</td><td>${esc(S(a.st).role)}</td><td>${a.in.slice(0,10)}</td><td>${a.in.slice(11)}</td><td>${a.out?a.out.slice(11):'–'}</td><td>${a.out?hrs(a).toFixed(1):'–'}</td><td>${a.status}</td></tr>`):'<tr><td colspan="8" class="mut">No records. Check staff in from the Dashboard or Attendance page.</td></tr>'}</table></div>
+<p><b>Total net hours: ${tot.toFixed(1)}</b> · Records: ${L.length}</p>${me.role==='admin'?'<button class="b g" onclick="reset()">Reset demo data</button>':''}</div>`}
+function myshifts(){const L=db.roster.filter(r=>r.st==me.staff).sort((a,b)=>a.d.localeCompare(b.d));return`<div class="card"><h2>My shifts</h2><div class="tw"><table><tr><th>Date</th><th>Shift</th><th>Time</th></tr>${L.length?opts(L,r=>`<tr><td>${r.d}</td><td>${esc(SH(r.sh).name)}</td><td>${SH(r.sh).s}–${SH(r.sh).e}</td></tr>`):'<tr><td colspan="3" class="mut">No shifts yet.</td></tr>'}</table></div></div>`}
+function myatt(){const L=db.att.filter(a=>a.st==me.staff).reverse(),t=L.reduce((s,a)=>s+(hrs(a)||0),0);return`<div class="card"><h2>My attendance</h2>${attTable(L)}<p><b>Total net hours: ${t.toFixed(1)}</b></p></div>`}
+function myleave(){const L=db.leave.filter(l=>l.st==me.staff).reverse();return`<div class="tip">Tip: Apply for leave at least a few days ahead so your manager can arrange cover.</div><div class="card"><h2>Apply for leave</h2>
+<label>Start date</label><input id="l1" type="date"><label>End date</label><input id="l2" type="date"><label>Reason</label><input id="l3" placeholder="Reason" style="width:100%"><br><button class="b" onclick="applyLeave()">Submit request</button></div>
+<div class="card"><h3>My requests</h3>${L.length?opts(L,l=>`<p>${l.from} to ${l.to} · <span class="pill">${l.status}</span> ${esc(l.comment?'– '+l.comment:'')}</p>`):'<p class="mut">None yet.</p>'}</div>`}
+function guide(){return`<div class="card"><h2>How to use this system in a restaurant</h2>
+<h3>New to the team?</h3><p>Tap <b>First time? Register</b> on the login page, choose your job role and create a username and password. You can check in and view your shifts straight away.</p>
+<h3>Start of day (Manager)</h3><p>Open Dashboard, review today live floor, confirm all shifts are covered, and approve or reject pending leave.</p>
+<h3>During service</h3><p>Staff tap Check in when they arrive and Check out when they leave. The dashboard updates live on every open screen and flags anyone more than 10 minutes late.</p>
+<h3>Planning the week (Manager)</h3><p>Create shifts (Morning, Evening, Closing), then assign staff by date in Roster. Overlapping assignments for the same person are blocked.</p>
+<h3>End of day</h3><p>Make sure everyone is checked out, enter break minutes for unpaid breaks, and review the Report for net hours and late arrivals.</p>
+<h3>Good practice</h3><p>Plan extra staff for lunch (12:00–14:30) and dinner (19:00–21:30). Keep roles balanced: kitchen, floor and cashier. Change default passwords and keep staff data private.</p>
+<p class="mut">Roles: Admin (everything, deactivate staff), Manager (staff, roster, attendance, leave, reports), Staff (own shifts, attendance, leave).</p></div>`}
+// ---- live clock + real-time refresh
+function clock(){const d=new Date(),m=nowMin(),o=m>=540&&m<1350;
+$('#clk').innerHTML=d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})+' <span class="open '+(o?'y':'n')+'">'+(o?'OPEN':'CLOSED')+'</span><br><b>'+d.toLocaleTimeString()+'</b>'}
+setInterval(clock,1000);
+setInterval(()=>{const a=document.activeElement;if(me&&(page==='dash')&&!(a&&a.matches&&a.matches('input,select')))view()},5000);
+// restore session after refresh
+try{const su=sessionStorage.getItem(SES);if(su)me=db.users.find(x=>x.u===su)||null}catch(e){}
+clock();app();
+</script></body></html>
